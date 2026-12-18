@@ -461,13 +461,21 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      border-radius: 14px;
-      background-color: rgba(30, 30, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-      padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2.5rem);
+      border-radius: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(30, 30, 30, 0) 0%,
+        rgba(30, 30, 30, 0.72) 10%,
+        rgba(30, 30, 30, 0.92) 22%,
+        rgba(30, 30, 30, 0.92) 78%,
+        rgba(30, 30, 30, 0.72) 90%,
+        rgba(30, 30, 30, 0) 100%
+      );
+      border: none;
+      box-shadow: none;
+      padding: clamp(2.5rem, 4.5vw, 3.75rem) clamp(2rem, 6vw, 5.5rem);
       transform: translateZ(0);
     }
 
@@ -496,86 +504,115 @@
     }
 
     /* ----------------------------------------------------------------
-       5. OUTER-GUTTER CAROUSEL NAVIGATION (NO OVERLAP ON ARTWORK)
+       5. STACKED 3D COVERFLOW CAROUSEL (GALLERY STYLE)
        ---------------------------------------------------------------- */
-    .carousel-edge-wrap {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) 44px;
-      align-items: center;
-      gap: 0.5rem;
+    .coverflow-section {
+      position: relative;
       width: 100%;
+      padding: 0.5rem 0 0.25rem;
+      user-select: none;
     }
 
-    @media (min-width: 640px) {
-      .carousel-edge-wrap {
-        grid-template-columns: 60px minmax(0, 1fr) 60px;
-        gap: 0.75rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .carousel-edge-wrap {
-        grid-template-columns: 68px minmax(0, 1fr) 68px;
-        gap: 1rem;
-      }
-    }
-
-    .carousel-side-btn {
+    .coverflow-stage {
+      position: relative;
       width: 100%;
-      height: 168px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.72);
-      color: #262626;
+      height: 410px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .carousel-side-btn:hover {
-      background: rgba(255, 255, 255, 0.92);
-      transform: scale(1.03);
-    }
-
-    .carousel-side-btn:active {
-      transform: scale(0.97);
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      overflow: hidden;
       cursor: grab;
-      padding: 0.25rem 0;
+      touch-action: pan-y;
     }
 
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .carousel-track.is-dragging {
+    .coverflow-stage.is-dragging {
       cursor: grabbing;
-      scroll-snap-type: none;
     }
 
-    .carousel-card-slot {
-      flex: 0 0 calc((100% - 2rem) / 2.45);
-      min-width: 220px;
-      scroll-snap-align: start;
+    .coverflow-card {
+      position: absolute;
+      width: min(300px, 68vw);
+      height: 380px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      will-change: transform, opacity;
+      border-radius: 12px;
+    }
+
+    .coverflow-card .artwork-card {
+      width: 100%;
+      height: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    .coverflow-card.is-center {
+      z-index: 30;
+      opacity: 1;
+      filter: none;
+      transform: translateX(0) scale(1);
+    }
+
+    .coverflow-card.is-left-1 {
+      z-index: 20;
+      opacity: 0.78;
+      filter: brightness(0.76);
+      transform: translateX(-56%) scale(0.86);
+    }
+
+    .coverflow-card.is-right-1 {
+      z-index: 20;
+      opacity: 0.78;
+      filter: brightness(0.76);
+      transform: translateX(56%) scale(0.86);
+    }
+
+    .coverflow-card.is-left-2 {
+      z-index: 10;
+      opacity: 0.42;
+      filter: brightness(0.55);
+      transform: translateX(-102%) scale(0.72);
+    }
+
+    .coverflow-card.is-right-2 {
+      z-index: 10;
+      opacity: 0.42;
+      filter: brightness(0.55);
+      transform: translateX(102%) scale(0.72);
+    }
+
+    .coverflow-card.is-hidden {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0) scale(0.6);
     }
 
     @media (max-width: 640px) {
-      .carousel-card-slot {
-        flex: 0 0 82%;
-        min-width: 190px;
+      .coverflow-stage {
+        height: 360px;
       }
+      .coverflow-card {
+        width: 66vw;
+        height: 330px;
+      }
+      .coverflow-card.is-left-1 {
+        transform: translateX(-44%) scale(0.85);
+      }
+      .coverflow-card.is-right-1 {
+        transform: translateX(44%) scale(0.85);
+      }
+    }
+
+    .coverflow-hint {
+      margin-top: 0.9rem;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      color: rgba(236, 220, 209, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
     /* Artwork Card */
@@ -604,6 +641,8 @@
       object-fit: cover;
       display: block;
       transition: transform 0.5s ease;
+      -webkit-user-drag: none;
+      user-select: none;
     }
 
     .artwork-card:hover img {
@@ -1155,6 +1194,13 @@
             맨 위로 돌아가기
           </a>
         </div>
+        <div class="pt-12 mt-12 border-t border-white/10 text-center space-y-1 text-[11px] leading-relaxed text-cream/45">
+          <p class="m-0">© 2026 Lee Seung-chan (이승찬). All rights reserved.</p>
+          <p class="m-0">Textile Design Portfolio — STILL &amp; ALIVE</p>
+          <p class="m-0 text-[10px] text-cream/35">
+            Note: Generative AI tools were used as an assistive tool for mockup staging and visual ideation.
+          </p>
+        </div>
       </div>
     </footer>
   </main>
@@ -1698,16 +1744,19 @@
                 <div class="room-desc">${renderParagraphStackHTML(room.apparelParagraphs)}</div>
               </header>
 
-              <div class="carousel-edge-wrap">
-                <button type="button" class="carousel-side-btn" data-carousel-prev="${room.id}-apparel" aria-label="이전 패턴">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-                </button>
-                <div class="carousel-track" data-carousel-track="${room.id}-apparel">
-                  ${room.apparel.map((w) => `<div class="carousel-card-slot">${createArtworkCardHTML(room, w, false)}</div>`).join('')}
+              <div class="coverflow-section" data-coverflow="${room.id}-apparel">
+                <div class="coverflow-stage" data-coverflow-stage="${room.id}-apparel">
+                  ${room.apparel.map((w, idx) => `
+                    <div class="coverflow-card" data-coverflow-item data-index="${idx}">
+                      ${createArtworkCardHTML(room, w, false)}
+                    </div>
+                  `).join('')}
                 </div>
-                <button type="button" class="carousel-side-btn" data-carousel-next="${room.id}-apparel" aria-label="다음 패턴">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </button>
+                <p class="coverflow-hint">
+                  <span aria-hidden="true">←</span>
+                  <span>좌 우로 드래그를 하여 넘겨보세요.</span>
+                  <span aria-hidden="true">→</span>
+                </p>
               </div>
 
               <div class="my-12 border-t border-white/10"></div>
@@ -1755,36 +1804,90 @@
     }
 
     function initDragCarousels() {
-      document.querySelectorAll('[data-carousel-prev]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const track = document.querySelector(`[data-carousel-track="${btn.dataset.carouselPrev}"]`);
-          if (track) track.scrollBy({ left: -Math.max(260, track.clientWidth * 0.65), behavior: 'smooth' });
-        });
-      });
-      document.querySelectorAll('[data-carousel-next]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const track = document.querySelector(`[data-carousel-track="${btn.dataset.carouselNext}"]`);
-          if (track) track.scrollBy({ left: Math.max(260, track.clientWidth * 0.65), behavior: 'smooth' });
-        });
-      });
-      document.querySelectorAll('.carousel-track').forEach((track) => {
-        let isDown = false;
+      document.querySelectorAll('[data-coverflow-stage]').forEach((stage) => {
+        const items = Array.from(stage.querySelectorAll('[data-coverflow-item]'));
+        const total = items.length;
+        if (total === 0) return;
+
+        let activeIndex = 0;
+        let isDragging = false;
         let startX = 0;
-        let scrollLeft = 0;
-        track.addEventListener('mousedown', (e) => {
-          isDown = true;
-          track.classList.add('is-dragging');
-          startX = e.pageX - track.offsetLeft;
-          scrollLeft = track.scrollLeft;
-        });
-        track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('is-dragging'); });
-        track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('is-dragging'); });
-        track.addEventListener('mousemove', (e) => {
-          if (!isDown) return;
-          e.preventDefault();
-          const x = e.pageX - track.offsetLeft;
-          track.scrollLeft = scrollLeft - (x - startX) * 1.4;
-        });
+        let deltaX = 0;
+        let didDrag = false;
+
+        const updatePositions = () => {
+          items.forEach((item, idx) => {
+            item.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
+            // Shortest circular distance
+            let diff = idx - activeIndex;
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+
+            if (diff === 0) item.classList.add('is-center');
+            else if (diff === -1) item.classList.add('is-left-1');
+            else if (diff === 1) item.classList.add('is-right-1');
+            else if (diff === -2) item.classList.add('is-left-2');
+            else if (diff === 2) item.classList.add('is-right-2');
+            else item.classList.add('is-hidden');
+          });
+        };
+
+        const goTo = (nextIdx) => {
+          activeIndex = (nextIdx + total) % total;
+          updatePositions();
+        };
+
+        const onPointerDown = (e) => {
+          if (e.type === 'mousedown' && e.button !== 0) return;
+          isDragging = true;
+          didDrag = false;
+          startX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+          deltaX = 0;
+          stage.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          if (!isDragging) return;
+          const x = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+          deltaX = x - startX;
+          if (Math.abs(deltaX) > 10) didDrag = true;
+        };
+
+        const onPointerUp = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          stage.classList.remove('is-dragging');
+          if (deltaX < -35) goTo(activeIndex + 1);
+          else if (deltaX > 35) goTo(activeIndex - 1);
+        };
+
+        stage.addEventListener('dragstart', (e) => e.preventDefault());
+        stage.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+
+        stage.addEventListener('touchstart', onPointerDown, { passive: true });
+        stage.addEventListener('touchmove', onPointerMove, { passive: true });
+        stage.addEventListener('touchend', onPointerUp, { passive: true });
+
+        // Clicking a side card brings it to center; clicking the center card opens the booklet
+        stage.addEventListener('click', (e) => {
+          if (didDrag) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const cardWrap = e.target.closest('[data-coverflow-item]');
+          if (!cardWrap) return;
+          const idx = Number(cardWrap.dataset.index);
+          if (idx !== activeIndex) {
+            e.preventDefault();
+            e.stopPropagation();
+            goTo(idx);
+          }
+        }, true);
+
+        updatePositions();
       });
     }
 
