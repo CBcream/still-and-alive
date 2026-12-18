@@ -1655,7 +1655,6 @@
     function createArtworkCardHTML(room, work, isInterior = false) {
       const thumbPrimary = `./assets/${room.id}/works/${work.code}.png`;
       const thumbJpg = `./assets/${room.id}/works/${work.code}.jpg`;
-      const thumbSpreadFallback = `./assets/${room.id}/works/${work.code}-1.png`;
       const expandLabel = room.isSinglePageBooklet ? '↗ 확대' : '↗ 확대 · 도록';
       const showHoverCaption = !room.isSinglePageBooklet;
 
@@ -1681,8 +1680,9 @@
           <img
             src="${thumbPrimary}"
             alt="${work.title}"
-            loading="lazy"
-            onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg='1'; this.src='${thumbJpg}'; } else if (!this.dataset.triedSpread) { this.dataset.triedSpread='1'; this.src='${thumbSpreadFallback}'; }"
+            loading="eager"
+            decoding="async"
+            onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg='1'; this.src='${thumbJpg}'; }"
           />
           ${showHoverCaption ? `
             <div class="card-hover-caption">
