@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STILL &amp; ALIVE — Textile &amp; Interior Exhibition Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Noto Serif KR, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#ecdcd1',
+            crimson: '#D4403A',
+            stage: '#353535',
+            outro: '#0c0c0c',
+          },
+          fontFamily: {
+            serifDisplay: ['"Cormorant Garamond"', '"Playfair Display"', '"Noto Serif KR"', 'serif'],
+            serifKr: ['"Noto Serif KR"', '"Cormorant Garamond"', 'serif'],
+            sansKr: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-stage: #353535;
+      --bg-outro: #0c0c0c;
+      --text-cream: #ecdcd1;
+      --accent-crimson: #D4403A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-stage);
+      color: var(--text-cream);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-stage);
+      color: var(--text-cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.intro-locked,
+    body.booklet-open {
+      overflow: hidden;
+    }
+
+    /* Subtle fabric dot pattern across stage */
+    .fabric-surface {
+      background-color: #353535;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ----------------------------------------------------------------
+       1. INTRO CURTAIN & TICKET SEQUENCE
+       ---------------------------------------------------------------- */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-overlay.is-finished {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background-color: #2c2c2c;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #2b2b2b 0%, #353535 50%, #262626 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 2;
+      will-change: transform;
+    }
+
+    /* Dim overlay behind curtains so the hall fades in from darkness */
+    .intro-hall-dimmer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at center, rgba(12, 12, 12, 0.88) 0%, #090909 100%);
+      opacity: 1;
+      transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #intro-overlay.is-opening .intro-hall-dimmer {
+      opacity: 0;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 24px 0 60px rgba(0, 0, 0, 0.35);
+    }
+
+    #intro-overlay.is-opening .curtain-left {
+      transform: translateX(-100%);
+    }
+
+    #intro-overlay.is-opening .curtain-right {
+      transform: translateX(100%);
+    }
+
+    .intro-center-stage {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .intro-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s ease, filter 0.85s ease, transform 0.85s ease;
+    }
+
+    .intro-logo-wrap.is-blurred {
+      opacity: 0.18;
+      filter: blur(10px);
+      transform: scale(0.96);
+    }
+
+    .intro-logo-glow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .intro-logo-glow::before {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 36%, rgba(255, 255, 255, 0) 68%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ticket container centered precisely on viewport & matched diagonal cut seam (62% top -> 56% bottom) */
+    .ticket-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .ticket-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .ticket-prompt-text {
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease, letter-spacing 1.1s ease;
+    }
+
+    .ticket-hint-text {
+      transition: opacity 0.55s ease, transform 0.7s ease;
+    }
+
+    /* Prompt text glides apart/outward as the curtains open */
+    #intro-overlay.is-opening .ticket-prompt-text {
+      opacity: 0;
+      transform: translateY(-28px) scale(1.06);
+      letter-spacing: 0.24em;
+    }
+
+    #intro-overlay.is-opening .ticket-hint-text {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    #intro-overlay.is-opening .intro-logo-wrap {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .ticket-button {
+      position: relative;
+      display: block;
+      width: min(430px, 88vw);
+      height: 150px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+    }
+
+    .ticket-half {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3e4da 0%, #e7d0c1 100%);
+      color: #242120;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    /* Exact diagonal split matching SVG line (266.6,0 -> 240.8,150 on 430x150 viewBox) */
+    .ticket-half-left {
+      clip-path: polygon(0% 0%, 62% 0%, 56% 100%, 0% 100%);
+    }
+
+    .ticket-half-right {
+      clip-path: polygon(62% 0%, 100% 0%, 100% 100%, 56% 100%);
+    }
+
+    .ticket-cut-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.25s ease;
+    }
+
+    .ticket-button:hover .ticket-half {
+      box-shadow: 0 24px 60px rgba(212, 64, 58, 0.32);
+    }
+
+    .ticket-button.is-torn .ticket-cut-svg {
+      opacity: 0;
+    }
+
+    .ticket-button.is-torn .ticket-half-left {
+      transform: translate(-44px, 14px) rotate(-6deg);
+      opacity: 0;
+    }
+
+    .ticket-button.is-torn .ticket-half-right {
+      transform: translate(52px, -18px) rotate(7deg);
+      opacity: 0;
+    }
+
+    #intro-particles {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* ----------------------------------------------------------------
+       2. TOP STICKY NAVIGATION
+       ---------------------------------------------------------------- */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      background-color: rgba(42, 42, 42, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateZ(0);
+    }
+
+    .nav-pill-active {
+      background-color: #D4403A !important;
+      color: #fff !important;
+      box-shadow: 0 4px 14px rgba(212, 64, 58, 0.38);
+    }
+
+    /* ----------------------------------------------------------------
+       3. OVERVIEW HERO (STRICT 3-COLUMN SYMMETRIC CENTER ALIGNMENT)
+       ---------------------------------------------------------------- */
+    .overview-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(0.75rem, 3.2vw, 3.25rem);
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-side-label {
+      font-size: clamp(0.68rem, 1.05vw, 0.88rem);
+      letter-spacing: 0.72em;
+      margin-right: -0.72em; /* Compensates trailing letter-spacing for exact axis centering */
+      color: rgba(236, 220, 209, 0.72);
+      white-space: nowrap;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .hero-logo-glow {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .hero-logo-glow::before {
+      content: '';
+      position: absolute;
+      width: clamp(180px, 18vw, 230px);
+      height: clamp(180px, 18vw, 230px);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 36%, rgba(255, 255, 255, 0) 68%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-logo-glow img,
+    .hero-logo-glow .logo-fallback {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ----------------------------------------------------------------
+       4. PER-ROOM FULL-BLEED AMBIENT BACKDROP & SHARED VERTICAL MASK
+       ---------------------------------------------------------------- */
+    .room-section-shell {
+      position: relative;
+      width: 100%;
+      padding: clamp(8.5rem, 14vh, 12.5rem) 1rem;
+      overflow: hidden;
+    }
+
+    #room04.room-section-shell {
+      min-height: max(860px, 90vh);
+      padding-top: clamp(9.5rem, 15vh, 13.5rem);
+      padding-bottom: clamp(9.5rem, 15vh, 13.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-backdrop-frame {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      min-height: 760px;
+      pointer-events: none;
+      z-index: 0;
+      /* Unified vertical feather mask applied to BOTH ambient color and bg.png */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    }
+
+    #room04 .room-backdrop-frame {
+      min-height: max(860px, 90vh);
+    }
+
+    .room-ambient-color {
+      position: absolute;
+      inset: 0;
+      opacity: 0.72;
+    }
+
+    .room-ambient-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    .room-ambient-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0.96;
+      filter: none;
+      display: block;
+    }
+
+    .room-content-panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      border-radius: 14px;
+      background-color: rgba(30, 30, 30, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2.5rem);
+      transform: translateZ(0);
+    }
+
+    /* Refined Editorial Typography & Visual-Design Alignment for Room Headers */
+    .room-header,
+    .sub-section-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .room-desc,
+    .sub-desc {
+      max-width: min(84ch, 100%);
+      margin: 0.95rem auto 0;
+      font-size: clamp(0.84rem, 0.96vw, 0.94rem);
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+      color: rgba(236, 220, 209, 0.8);
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    .room-desc p + p,
+    .sub-desc p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* ----------------------------------------------------------------
+       5. OUTER-GUTTER CAROUSEL NAVIGATION (NO OVERLAP ON ARTWORK)
+       ---------------------------------------------------------------- */
+    .carousel-edge-wrap {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .carousel-edge-wrap {
+        grid-template-columns: 60px minmax(0, 1fr) 60px;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .carousel-edge-wrap {
+        grid-template-columns: 68px minmax(0, 1fr) 68px;
+        gap: 1rem;
+      }
+    }
+
+    .carousel-side-btn {
+      width: 100%;
+      height: 168px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+      color: #262626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .carousel-side-btn:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: scale(1.03);
+    }
+
+    .carousel-side-btn:active {
+      transform: scale(0.97);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 0.25rem 0;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+
+    .carousel-card-slot {
+      flex: 0 0 calc((100% - 2rem) / 2.45);
+      min-width: 220px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 640px) {
+      .carousel-card-slot {
+        flex: 0 0 82%;
+        min-width: 190px;
+      }
+    }
+
+    /* Artwork Card */
+    .artwork-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #252525;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      height: 360px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .artwork-card.is-interior {
+      height: 310px;
+    }
+
+    #room04 .artwork-card {
+      height: 460px;
+    }
+
+    .artwork-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .artwork-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .card-expand-btn {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 6;
+      padding: 0.35rem 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 20, 0.8);
+      color: #ecdcd1;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-expand-btn:hover {
+      background: #D4403A;
+      border-color: #D4403A;
+      color: #fff;
+    }
+
+    .card-hover-caption {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(to top, rgba(16, 16, 16, 0.96) 0%, rgba(16, 16, 16, 0.85) 68%, rgba(16, 16, 16, 0.35) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .artwork-card:hover .card-hover-caption,
+    .artwork-card:focus-within .card-hover-caption {
+      opacity: 1;
+    }
+
+    /* ----------------------------------------------------------------
+       6. BOOKLET VIEWER (1920x1080, SPINE-FREE, PRELOAD & BLUR LOADER)
+       ---------------------------------------------------------------- */
+    #booklet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 10, 10, 0.92);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #booklet-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .booklet-stage-perspective {
+      position: relative;
+      width: min(1200px, 94vw);
+      aspect-ratio: 16 / 9;
+      perspective: 2200px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #1c1c1c;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .booklet-page-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1c1c1c;
+      z-index: 1;
+    }
+
+    .booklet-page-base img,
+    .booklet-turning-leaf img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .booklet-page-base.is-loading img {
+      filter: blur(14px) brightness(0.7);
+      opacity: 0.55;
+    }
+
+    .booklet-loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(18, 18, 18, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .booklet-loading-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Right-side floating loading status toast inside booklet viewer */
+    .booklet-loading-side {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 35;
+      width: min(290px, calc(100% - 2.5rem));
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      background: rgba(20, 20, 20, 0.88);
+      border: 1px solid rgba(236, 220, 209, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      opacity: 0;
+      transform: translateY(10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .booklet-loading-side.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .booklet-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(236, 220, 209, 0.16);
+      overflow: hidden;
+    }
+
+    .booklet-progress-bar {
+      height: 100%;
+      width: 18%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D4403A 0%, #ecdcd1 100%);
+      transition: width 0.25s ease;
+    }
+
+    .booklet-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid rgba(236, 220, 209, 0.25);
+      border-top-color: #D4403A;
+      animation: bookletSpin 0.8s linear infinite;
+    }
+
+    @keyframes bookletSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .booklet-turning-leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      background: #1c1c1c;
+    }
+
+    .booklet-turning-leaf.is-flipping-forward {
+      animation: flipForward 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .booklet-turning-leaf.is-flipping-backward {
+      transform-origin: right center;
+      animation: flipBackward 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(-100deg); opacity: 0; }
+    }
+
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(100deg); opacity: 0; }
+    }
+
+    .booklet-side-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 20, 20, 0.72);
+      color: #ecdcd1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .booklet-side-arrow:hover:not(:disabled) {
+      background: #D4403A;
+      border-color: #D4403A;
+      color: #fff;
+    }
+
+    .booklet-side-arrow:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    /* ----------------------------------------------------------------
+       7. VISUAL RESUME & OUTRO SEAMLESS TRANSITION
+       ---------------------------------------------------------------- */
+    .resume-gradient-top {
+      height: 160px;
+      background: linear-gradient(to bottom, #353535 0%, #D6C7BE 100%);
+    }
+
+    .resume-gradient-bottom {
+      height: 180px;
+      background: linear-gradient(to bottom, #D8BEAA 0%, #0c0c0c 100%);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Visual Resume layered full-bleed stage (100% viewport width, overlapped bg + text) */
+    .visual-resume-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 72vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background-color: #2f2c2a;
+    }
+
+    .visual-resume-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .visual-resume-text-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+      image-rendering: auto;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .visual-resume-stage.is-revealed .visual-resume-text-layer {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body class="intro-locked fabric-surface">
+
+  <!-- Particle canvas for ticket tear burst -->
+  <canvas id="intro-particles"></canvas>
+
+  <!-- 1. INTRO CURTAIN OVERLAY -->
+  <div id="intro-overlay" role="dialog" aria-label="전시 입장 인트로">
+    <div class="intro-hall-dimmer" aria-hidden="true"></div>
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+
+    <button
+      type="button"
+      id="skip-intro-btn"
+      class="fixed top-5 right-6 z-20 px-4 py-1.5 rounded-full text-xs tracking-widest border border-cream/30 bg-black/40 text-cream/85 hover:bg-crimson hover:border-crimson transition"
+    >
+      SKIP INTRO
+    </button>
+
+    <div class="intro-center-stage">
+      <div id="intro-logo-wrap" class="intro-logo-wrap">
+        <div class="intro-logo-glow">
+          <img
+            src="./assets/intro/logo-01.png"
+            alt="STILL & ALIVE"
+            class="w-48 sm:w-60 h-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center leading-none text-[#242120] font-serifDisplay font-bold">
+            <span class="text-5xl sm:text-6xl tracking-tight">STILL</span>
+            <span class="text-4xl text-crimson italic -my-3">&amp;</span>
+            <span class="text-5xl sm:text-6xl tracking-tight">ALIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ticket-stage" class="ticket-stage">
+        <p class="ticket-prompt-text text-sm sm:text-base tracking-wide text-cream/90 mb-3 font-medium">
+          전시관으로 입장하시겠습니까?
+        </p>
+
+        <button type="button" id="ticket-btn" class="ticket-button" aria-label="전시 입장 티켓 자르기">
+          <!-- Left ticket half -->
+          <div class="ticket-half ticket-half-left">
+            <div class="text-left">
+              <div class="text-[10px] tracking-[0.22em] text-crimson font-semibold uppercase mb-1">ADMIT ONE · HALL PASS</div>
+              <div class="font-serifDisplay text-2xl sm:text-[26px] font-bold tracking-tight leading-none">STILL &amp; ALIVE</div>
+              <div class="text-[9px] tracking-[0.18em] opacity-65 mt-2">CLICK TO SLICE &amp; ENTER</div>
+            </div>
+          </div>
+
+          <!-- Right ticket half -->
+          <div class="ticket-half ticket-half-right justify-end">
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-crimson text-white text-[9px] tracking-[0.16em] font-semibold mb-1.5">
+                ENTER EXHIBITION
+              </span>
+              <div class="text-sm font-bold tracking-tight">전시 입장 티켓</div>
+              <div class="text-[9px] tracking-[0.12em] opacity-65 mt-1">CLICK · SCROLL</div>
+            </div>
+          </div>
+
+          <!-- Matched diagonal perforation SVG line: 62% top -> 56% bottom -->
+          <svg class="ticket-cut-svg" viewBox="0 0 430 150" preserveAspectRatio="none" aria-hidden="true">
+            <line
+              x1="266.6"
+              y1="0"
+              x2="240.8"
+              y2="150"
+              stroke="#D4403A"
+              stroke-width="2"
+              stroke-dasharray="6 5"
+              stroke-opacity="0.82"
+            />
+          </svg>
+        </button>
+
+        <p class="ticket-hint-text text-[11px] text-cream/55 mt-3">티켓을 클릭하면 절단선대로 잘리며 전시장 안으로 입장합니다</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY TOP NAVIGATION -->
+  <header class="site-nav">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-crimson"></span>
+        <span class="font-serifDisplay text-sm sm:text-base tracking-widest text-cream font-semibold">
+          STILL <span class="text-crimson italic">&amp;</span> ALIVE
+        </span>
+        <button
+          type="button"
+          id="replay-intro-btn"
+          class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[11px] border border-cream/25 text-cream/75 hover:border-cream/60 hover:text-cream transition"
+        >
+          Intro
+        </button>
+      </div>
+
+      <nav class="hidden md:flex items-center justify-center gap-1 lg:gap-2 text-xs text-cream/75" aria-label="전시관 이동">
+        <a href="#overview" data-nav="overview" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">개요</a>
+        <a href="#exhibition-intro" data-nav="exhibition-intro" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">전시관 소개</a>
+        <a href="#room01" data-nav="room01" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">Room 01.</a>
+        <a href="#room02" data-nav="room02" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">Room 02.</a>
+        <a href="#room03" data-nav="room03" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">Room 03.</a>
+        <a href="#room04" data-nav="room04" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">Room 04.</a>
+        <a href="#visual-resume" data-nav="visual-resume" class="nav-link px-3 py-1.5 rounded-full hover:text-cream transition">Visual Resume</a>
+      </nav>
+
+      <div class="hidden md:block" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- 3. MAIN CONTENT -->
+  <main class="pt-[60px]">
+
+    <!-- OVERVIEW HERO -->
+    <section id="overview" class="relative w-full pt-14 pb-10 sm:pt-20 sm:pb-12 px-4 flex flex-col items-center justify-center">
+      <div class="overview-hero-grid">
+        <div class="text-right">
+          <span class="hero-side-label">TEXTILE</span>
+        </div>
+
+        <div class="hero-logo-glow">
+          <img
+            src="./assets/intro/logo-01.png"
+            alt="STILL & ALIVE"
+            class="w-40 sm:w-52 md:w-56 h-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback hidden flex-col items-center leading-none text-[#242120] font-serifDisplay font-bold">
+            <span class="text-4xl sm:text-5xl tracking-tight">STILL</span>
+            <span class="text-3xl text-crimson italic -my-2">&amp;</span>
+            <span class="text-4xl sm:text-5xl tracking-tight">ALIVE</span>
+          </div>
+        </div>
+
+        <div class="text-left">
+          <span class="hero-side-label">PORTFOLIO</span>
+        </div>
+      </div>
+
+      <!-- 3-Paragraph Statement -->
+      <div class="mt-8 sm:mt-10 max-w-md mx-auto text-center space-y-5 text-[14px] sm:text-[15px] leading-[1.8] text-cream/85 font-light">
+        <p>
+          고요히 멈춰 있는 <strong class="font-medium text-crimson">텍스타일(Still)</strong> 위에<br />
+          다시 <strong class="font-medium text-crimson">살아 숨 쉬는(Alive)</strong> 작은 생명과<br />
+          시간의 이야기를 직조한다는 컨셉의 전시.
+        </p>
+        <p>
+          숲속 친구들과의 만남, 소실되는 꽃들의<br />
+          아름다움, 그리고 고대 그리스의<br />
+          다정한 연대의 관들로 구성되어 있습니다.
+        </p>
+        <p>
+          본 전시는 평면의 원단 위에서 새롭게<br />
+          호흡하는 소중한 가치들을 통해 일상의<br />
+          공간에 생생한 숨결을 전하고자 합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXHIBITION INTRO -->
+    <section id="exhibition-intro" class="relative w-full py-12 sm:py-16 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <div class="text-[11px] tracking-[0.28em] text-crimson uppercase font-semibold mb-2">EXHIBITION GUIDE</div>
+        <h2 class="font-serifDisplay text-3xl sm:text-4xl text-cream font-medium">전시관 소개</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="#room01" class="p-5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-crimson/60 transition block">
+          <div class="text-xs tracking-widest text-crimson font-semibold mb-1.5">ROOM 01</div>
+          <div class="font-serifKr text-base text-cream font-medium mb-2">키즈 디자인 전시관</div>
+          <p class="text-xs text-cream/65 leading-relaxed break-keep">아이들의 숲체험과 건강한 식습관 놀이에서 출발한 키즈 어패럴·인테리어 컬렉션을 소개합니다.</p>
+        </a>
+        <a href="#room02" class="p-5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-crimson/60 transition block">
+          <div class="text-xs tracking-widest text-crimson font-semibold mb-1.5">ROOM 02</div>
+          <div class="font-serifKr text-base text-cream font-medium mb-2">플로랄 디자인 전시관</div>
+          <p class="text-xs text-cream/65 leading-relaxed break-keep">멸종위기 야생식물의 기록과 휴양지의 여운을 담은 플로랄 어패럴·인테리어 컬렉션을 소개합니다.</p>
+        </a>
+        <a href="#room03" class="p-5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-crimson/60 transition block">
+          <div class="text-xs tracking-widest text-crimson font-semibold mb-1.5">ROOM 03</div>
+          <div class="font-serifKr text-base text-cream font-medium mb-2">클래식 디자인 전시관</div>
+          <p class="text-xs text-cream/65 leading-relaxed break-keep">고대 그리스의 도기와 건축, 다정한 연대의 미학과 한국의 사방신 캐릭터들과 전통 문양을 담은 텍스타일 컬렉션을 소개합니다.</p>
+        </a>
+        <a href="#room04" class="p-5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-crimson/60 transition block">
+          <div class="text-xs tracking-widest text-crimson font-semibold mb-1.5">ROOM 04</div>
+          <div class="font-serifKr text-base text-cream font-medium mb-2">디지털 텍스타일 전시관</div>
+          <p class="text-xs text-cream/65 leading-relaxed break-keep">주제와 표현 방식은 서로 다르지만 화면 가득 응축된 생동감이라는 하나의 결 아래 놓인 디지털 일러스트레이션 패턴 컬렉션을 소개합니다.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- DYNAMIC EXHIBITION ROOMS CONTAINER (Room 01 ~ 04) -->
+    <div id="exhibition-rooms-root"></div>
+
+    <!-- VISUAL RESUME -->
+    <div class="resume-gradient-top"></div>
+    <section id="visual-resume" class="relative w-full p-0" style="background: linear-gradient(180deg, #D6C7BE 0%, #D8BEAA 100%);">
+      <div class="visual-resume-stage reveal-on-scroll">
+        <img
+          src="./assets/resume/resume-01.png"
+          alt="Visual Resume Background"
+          class="visual-resume-bg"
+          onerror="this.src='https://placehold.co/1920x1080/d6c7be/3b322c?text=VISUAL+RESUME+BG';"
+        />
+        <img
+          src="./assets/resume/text-01.png"
+          alt="Visual Resume Typography"
+          class="visual-resume-text-layer"
+          onerror="this.style.display='none';"
+        />
+      </div>
+    </section>
+    <div class="resume-gradient-bottom"></div>
+
+    <!-- OUTRO -->
+    <footer id="outro" class="w-full py-24 px-4 text-center" style="background-color: #0c0c0c;">
+      <div class="max-w-xl mx-auto space-y-5">
+        <div class="font-serifDisplay text-3xl sm:text-4xl tracking-widest text-cream">
+          STILL <span class="text-crimson italic">&amp;</span> ALIVE
+        </div>
+        <p class="text-sm text-cream/60 leading-relaxed">
+          전시를 끝까지 관람해 주셔서 감사합니다.<br />
+          평면의 원단 위에서 다시 살아 숨 쉬는 이야기들을 앞으로도 계속 직조하겠습니다.
+        </p>
+        <div class="pt-4">
+          <a href="#overview" class="inline-flex px-6 py-2.5 rounded-full text-xs tracking-widest border border-cream/25 text-cream/80 hover:bg-crimson hover:border-crimson hover:text-white transition">
+            맨 위로 돌아가기
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 4. BOOKLET VIEWER MODAL (1920x1080 2-PAGE SPREAD) -->
+  <div id="booklet-modal" role="dialog" aria-modal="true" aria-label="전시 도록 확대 뷰어">
+    <div class="w-full max-w-[1200px] flex items-center justify-between gap-3 mb-3 px-1">
+      <div class="min-w-0">
+        <div id="booklet-meta-room" class="text-[11px] tracking-[0.2em] text-crimson uppercase font-semibold"></div>
+        <div id="booklet-meta-title" class="text-sm sm:text-base text-cream font-serifKr truncate"></div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="booklet-tab-1" class="px-3 py-1 rounded-full text-xs border border-white/20 text-cream/80 transition">1P</button>
+        <button type="button" id="booklet-tab-2" class="px-3 py-1 rounded-full text-xs border border-white/20 text-cream/80 transition">2P</button>
+        <button type="button" id="booklet-close-btn" class="ml-2 px-3.5 py-1 rounded-full text-xs bg-white/10 hover:bg-crimson text-cream transition">닫기 ✕</button>
+      </div>
+    </div>
+
+    <div id="booklet-stage" class="booklet-stage-perspective">
+      <div id="booklet-page-base" class="booklet-page-base">
+        <img id="booklet-base-img" src="" alt="전시 책자 현재 페이지" />
+      </div>
+
+      <div id="booklet-loading-overlay" class="booklet-loading-overlay" aria-live="polite">
+        <div class="booklet-spinner"></div>
+        <span class="text-xs tracking-wider text-cream/90 font-medium">이미지 불러오는 중...</span>
+      </div>
+
+      <aside id="booklet-loading-side" class="booklet-loading-side" aria-live="polite">
+        <div class="flex items-start gap-2.5">
+          <div class="booklet-spinner" style="width: 18px; height: 18px; border-width: 2px; flex-shrink: 0; margin-top: 2px;"></div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-cream leading-snug">아직 로딩 중이에요</div>
+            <div class="text-[11px] text-cream/70 mt-0.5">잠시만 기다려주세요.</div>
+          </div>
+        </div>
+        <div class="booklet-progress-track">
+          <div id="booklet-progress-bar" class="booklet-progress-bar"></div>
+        </div>
+        <div class="flex items-center justify-between text-[10.5px] text-cream/65">
+          <span id="booklet-loading-label">다음 페이지 준비 중</span>
+          <span id="booklet-loading-eta" class="text-crimson font-medium">예상 남은 시간 계산 중...</span>
+        </div>
+      </aside>
+
+      <div id="booklet-turning-leaf" class="booklet-turning-leaf" aria-hidden="true">
+        <img id="booklet-turning-img" src="" alt="" />
+      </div>
+
+      <button type="button" id="booklet-prev-btn" class="booklet-side-arrow left-3 sm:left-5" aria-label="이전 페이지">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button type="button" id="booklet-next-btn" class="booklet-side-arrow right-3 sm:right-5" aria-label="다음 페이지">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="mt-3 text-[11px] text-cream/55">좌·우 화살표 버튼, 키보드 방향키(← / →), ESC로 조작할 수 있습니다.</p>
+  </div>
+
+  <!-- 5. APPLICATION SCRIPT -->
+  <script>
+    const EXHIBITION_ROOMS = [
+      {
+        id: 'room01',
+        eyebrow: 'Room 01 - KIDS APPAREL - KIDS INTERIOR',
+        ambientColor: '#4c594e',
+        bg: './assets/room01/bg.png',
+        apparel: [
+          {
+            code: '01',
+            season: '2027 F/W',
+            title: '01. 어디어디 숨었나, 동물 친구들',
+            enTitle: 'Hide-and-Seek, Animal Friends',
+            desc: '나무 사이와 호숫가, 땅속 등 숲속 곳곳에 숨어 살아 숨 쉬는 작은 동물들의 사랑스러운 움직임에서 영감을 받은 텍스타일 패턴입니다. 자연의 숨은 풍경을 들여다보는 아이의 호기심 어린 시선을 담아, 각자의 보금자리에서 살아가는 동물 친구들을 아기자기하고 조화롭게 그려냈습니다.',
+            repeat: 'Repeat 14x8 (In)',
+            type: 'Half-drop'
+          },
+          {
+            code: '02',
+            season: '2027 F/W',
+            title: '02. 어디어디 숨었나, 곤충 친구들',
+            enTitle: 'Hide-and-Seek, Insect Friends',
+            desc: '무성한 나뭇잎 아래 달팽이와 거친 나무껍질 틈새의 사슴벌레 등 숲속 작은 틈바구니에 숨은 곤충들의 은밀하고 사랑스러운 모습을 담은 텍스타일 패턴입니다. 발밑의 작은 세계를 들여다보는 아이의 호기심 어린 시선으로, 자연 속 곤충들의 일상을 아기자기하고 생동감 있게 풀어냈습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '03',
+            season: '2027 F/W',
+            title: '03. 어디어디 숨었나, 단풍 친구들',
+            enTitle: 'Hide-and-Seek, Autumn Friends',
+            desc: '선선한 바람을 타고 내려앉은 울긋불긋한 단풍잎과 흙길 위에 포근히 쌓인 낙엽 등 계절의 색을 입은 잎사귀들의 다정한 움직임에서 영감을 받은 텍스타일 패턴입니다. 바스락거리는 숲길을 걷는 아이의 호기심 어린 시선을 담아, 저마다 다른 모양과 빛깔로 물든 낙엽 친구들을 아기자기하고 조화롭게 풀어냈습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '04',
+            season: '2027 F/W',
+            title: '04. 어디어디 숨었나, 열매 친구들',
+            enTitle: 'Hide-and-Seek, Forest Berries & Fruits Friends',
+            desc: '초록 잎사귀 사이로 붉게 익어가는 산딸기와 단단한 껍질 속에 숨은 도토리 등 숲속 나뭇가지마다 알차게 맺힌 열매들의 사랑스러운 모습에서 영감을 받은 텍스타일 패턴입니다. 자연이 숨겨둔 보물을 찾아내는 아이의 호기심 어린 시선을 담아, 앙증맞고 싱그러운 열매 친구들의 일상을 아기자기하고 생동감 있게 그려냈습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '05',
+            season: '2027 F/W',
+            title: '05. 어디어디 숨었나, 버섯 친구들',
+            enTitle: 'Hide-and-Seek, Mushrooms Friends',
+            desc: '촉촉한 이끼 위에 옹기종기 피어난 동그란 갓버섯과 고목 아래 조용히 자리 잡은 알록달록한 버섯 등 숲속 그늘에서 자라나는 버섯들의 신비롭고 사랑스러운 모습에서 영감을 받은 텍스타일 패턴입니다. 동화 속 작은 마을을 들여다보는 아이의 호기심 어린 시선을 담아, 저마다 개성 넘치는 버섯 친구들을 아기자기하고 조화롭게 담아냈습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          }
+        ],
+        apparelTitle: 'Room 01 KIDS APPAREL : LITTLE FOREST FRIENDS',
+        apparelParagraphs: [
+          '아이들의 숲체험 교육에서 시작된 〈Little Forest Friends〉는 자연과 아이를 잇는 텍스타일 컬렉션입니다. 호기심 가득한 눈으로 처음 만난 숲속의 순간들은 오래도록 빛나는 보물 같은 기억이 됩니다. 숲으로 작은 모험을 떠나는 아이들에게 다정한 숲속 친구들을 소개하고, 자연과 한 걸음 더 가까워지는 설레는 경험을 선물하고자 합니다.'
+        ],
+        interiorBadge: 'KIDS INTERIOR',
+        interiorTitle: 'KIDS INTERIOR : Playful Adventures with Veggie & Fruit Friends',
+        interiorParagraphs: [
+          "초가공식품으로 인해 아이들의 식습관과 건강에 적신호가 켜진 요즘, 훈육보다 효과적인 교육은 자연스러운 '놀이'에서 시작됩니다. 이 프로젝트는 아이들이 매일 마주하는 식탁보나 카펫 같은 인테리어 패브릭을 위해 기획되었습니다. 패턴 위를 직접 만지고 들여다보는 놀이 과정을 통해, 아이들이 채소와 과일 등 건강한 식재료와 친숙해지도록 유도합니다."
+        ],
+        interior: [
+          {
+            code: 'in01',
+            season: '2027 S/S',
+            title: '01. 채소·과일 친구들과 즐겨봐요, 카드놀이',
+            enTitle: 'Card Play with Veggie & Fruit Friends',
+            desc: '알록달록한 채소와 상큼한 과일 캐릭터들이 트럼프 카드 속 주인공으로 변신해 경쾌하게 어우러진 키즈 인테리어 패턴입니다. 같은 그림을 찾고 짝을 맞추는 아이들의 즐거운 놀이 시간을 담아, 아이 방 공간에 생동감 넘치는 에너지를 불어넣습니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          },
+          {
+            code: 'in02',
+            season: '2027 S/S',
+            title: '02. 채소·과일 친구들과 만들어봐요, 샌드크래커 놀이',
+            enTitle: 'Sand-Cracker Party with Veggie & Fruit Friend',
+            desc: '바삭한 크래커 사이에 아기자기한 채소와 과일 친구들이 모여 맛있는 간식을 완성된 모습을 담은 텍스타일 패턴입니다. 편식하기 쉬운 채소와 과일을 친근한 놀이 대상으로 풀어내어, 아이들의 식탁과 놀이 공간에 유쾌한 상상력을 더해줍니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          }
+        ]
+      },
+      {
+        id: 'room02',
+        eyebrow: 'Room 02 - FLORAL APPAREL - FLORAL INTERIOR',
+        ambientColor: '#7a3330',
+        bg: './assets/room02/bg.png',
+        apparelTitle: 'Room 02 FLORAL APPAREL : THE SECRET GARDEN',
+        apparelParagraphs: [
+          '급격한 기후 변화와 기상 재난 속에서 소리 없이 자취를 감추어가는 멸종위기 식물들은 우리가 미처 마주하기도 전에 사라질 위기에 놓인 자연의 유산들입니다. 두 번째 전시실은 이처럼 점차 희미해져 가는 멸종위기 꽃들의 고유한 아름다움을 직물이라는 견고한 기록 매체 위에 영원히 남겨두고자 하는 마음에서 출발했습니다.',
+          '거친 기상 이변의 흔적과 위태롭게 피어난 꽃의 실루엣을 하나의 텍스타일 패턴으로 교차시킴으로써, 일상의 의복을 통해 관람객과 소비자가 멸종위기종이 처한 현실에 자연스러운 관심과 시선을 기울이도록 유도합니다.',
+          '나아가 본 컬렉션은 사라져가는 자연의 이야기를 패턴에 담아냄으로써, 단순한 장식을 넘어 ‘보존의 가치’를 입는 의상만의 고유한 희소성을 부여합니다.',
+          '쉽게 소비되고 잊히는 패스트 패션의 흐름 속에서, 한 송이 꽃의 생명력과 기후의 기억을 직조한 이 텍스타일은 입는 이에게 특별한 소장 가치를 전달하며 고요히 사라져가는 아름다움을 일상 속에서 다시금 살아 숨 쉬게 합니다.'
+        ],
+        apparel: [
+          {
+            code: '01',
+            season: '2027 F/W',
+            title: '01. 참닻꽃',
+            enTitle: 'Halenia coreana',
+            desc: '차가운 비와 바람이 불어오는 높은 산의 척박한 풀밭에서 묵묵히 뿌리를 내리는 멸종위기 야생식물, 참닻꽃. 배의 닻을 닮은 독특한 꽃잎 끝자락과 은은한 황금빛 꽃망울은 거친 환경 속에서도 결코 흔들리지 않는 단단한 생명력을 보여줍니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '02',
+            season: '2027 F/W',
+            title: '02. 분홍바늘꽃',
+            enTitle: 'Fireweed',
+            desc: '남방한계선 산간 지역에 드물게 서식하는 분홍바늘꽃이 거센 태풍 속에서도 꺾이지 않고 자리를 지키는 강인함을 기록했습니다. 휘몰아치는 바람 속에 곧은 줄기와 꽃을 배치해, 소실의 위기 속에서 더욱 선명한 아름다움을 전합니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '03',
+            season: '2027 F/W',
+            title: '03. 암매꽃',
+            enTitle: 'Pincushion plant',
+            desc: '한라산 정상부 바위틈에서 거센 태풍을 견디기 위해 스스로 몸을 낮춘 채 살아가는 암매의 묵묵한 생명력을 기록했습니다. 거친 바람의 흐름 속에 단단한 바위와 소박한 흰 꽃잎을 대비시켜, 소실의 위기 속에서도 더욱 선명한 강인한 아름다움을 담았습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '04',
+            season: '2027 F/W',
+            title: '04. 석곡',
+            enTitle: 'Dendrobium moniliforme',
+            desc: '흙 한 줌 없는 바위 절벽 위, 스스로 품은 수분만으로 메마른 가뭄을 견뎌내는 착생란 석곡의 강인한 생명력을 기록했습니다. 거칠고 건조한 바위의 질감 속에 투명하게 피어나는 꽃잎을 대비시켜, 소실의 위기 속에서도 더욱 선명한 숭고한 아름다움을 담았습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '05',
+            season: '2027 F/W',
+            title: '05. 기생꽃 · 풍란',
+            enTitle: 'Trientalis europaea · Neofinetia falcata',
+            desc: '숲을 집어삼킨 산불의 위협 속에서도 잿더미 아래 생명을 숨기는 기생꽃과, 연기 속에서 공중에 뿌리를 걸고 향기를 지키는 풍란의 의지를 한 화면에 기록했습니다. 서로 다른 보금자리를 잃어가는 위태로운 두 식물을 대비시켜, 소실의 순간에도 꺼지지 않는 강인한 아름다움을 담았습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          }
+        ],
+        interiorBadge: 'FLORAL INTERIOR',
+        interiorTitle: 'Room 02 FLORAL INTERIOR : BLOOM IN PAUSE',
+        interiorParagraphs: [
+          '쉴 틈 없는 일상을 살아가는 대학생과 30대 초반 직장인들에게 짧은 ‘틈새의 휴식’과 피로 회복은 무엇보다 중요한 가치입니다. 본 플로랄 인테리어 텍스타일은 긴 여행을 떠나기 어려운 이들이 잠시 머무는 휴게 공간만으로도 마치 휴양지에 온 듯한 해방감과 위안을 느낄 수 있도록 기획되었습니다.',
+          '또한 휴가에서 돌아온 뒤에도 여행지의 따스한 공기와 설렘의 여운을 공간 속에 오래도록 머무르게 합니다. 고요한 인테리어 패브릭 위에 피어난 꽃들의 생명력은 지친 일상의 감각을 부드럽게 어루만지며, 평범한 공간을 나만의 다정한 안식처로 바꾸어 줄 것입니다.'
+        ],
+        interior: [
+          {
+            code: 'in01',
+            season: '2027 S/S',
+            title: '01. 제주, 유채꽃',
+            enTitle: 'JEJU, Brassica napus',
+            desc: '맑은 하늘빛 바탕 위, 수채화 번짐으로 표현된 노란 유채꽃잎과 산뜻한 주황빛 포인트가 봄바람의 경쾌한 리듬을 전합니다. 일상 속 휴게 공간에 머무는 순간마다 제주 여행지의 청량한 공기와 포근한 햇살, 따뜻한 여운을 선사합니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          },
+          {
+            code: 'in02',
+            season: '2027 S/S',
+            title: '02. 발리, 수국',
+            enTitle: 'BALI, Hydrangea macrophylla',
+            desc: '싱그러운 연두빛 바탕 위, 소금 번짐 기법으로 피워낸 블루·그린 수국화가 발리의 푸른 숲과 바다를 전합니다. 촉촉한 이슬과 햇살 아래 일렁이는 휴양지의 물결을 담아, 바쁜 일상 속 머무는 휴게 공간에 고요한 해방감과 평온한 여운을 선사합니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          },
+          {
+            code: 'in03',
+            season: '2027 S/S',
+            title: '03. 산토리니, 수국화',
+            enTitle: 'SANTORINI, Hydrangea macrophylla',
+            desc: '눈부신 화이트 바탕 위, 산토리니의 파란 돔과 깊은 에게해를 닮은 블루 톤 수국화의 대칭적 붓터치가 청량한 해방감을 전합니다. 군더더기 없는 여백과 수채화의 맑은 농담이 시선을 비워내며, 바쁜 일상 속 머무는 휴게 공간에 맑은 휴식의 여운을 고요히 퍼뜨립니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          }
+        ]
+      },
+      {
+        id: 'room03',
+        eyebrow: 'Room 03 - CLASSIC APPAREL - CLASSIC INTERIOR',
+        ambientColor: '#e4dcd2',
+        bg: './assets/room03/bg.png',
+        apparelTitle: 'Room 03 CLASSIC APPAREL : ECHOES IN STOA',
+        apparelParagraphs: [
+          '오늘날 우리는 공동체의 경계가 모래알처럼 흩어지고 개인의 취향과 고립이 극대화된 ‘초개인화’와 ‘나노사회’의 시대를 살아가고 있습니다. 각자의 세계 속으로 깊숙이 파고드는 현대인들에게 타인과의 연결은 때로 피로하거나 낯선 과제가 되곤 합니다. 이러한 시대의 흐름 속에서 세 번째 전시실은 고대 그리스 사회를 지탱하던 신성한 환대의 법칙 ‘크세니아’, 그리고 낯선 이방인과 우정을 나누며 서로에게 건네던 우정의 증표 ‘크세니온’에 주목했습니다.',
+          '조건 없이 문을 열고 서로의 존재를 환대하던 고전의 지혜는 단절된 개인들 사이에 강요 없는 온기와 ‘느슨한 연대’를 회복시키는 다정한 실마리가 될 것입니다. 본 컬렉션은 바로 이 고대 그리스의 환대 정신과 기하학적·고전적 건축 모티브에서 영감을 받아 고요한 직물 위에 서로를 향한 연결의 메아리를 직조해 냈습니다. 시간과 시대를 넘어 낯선 이에게 따뜻한 곁을 내어주던 환대의 기록을 담은 클래식 텍스타일 컬렉션을 지금 여러분께 소개합니다.'
+        ],
+        apparel: [
+          {
+            code: '01',
+            season: '2027 S/S',
+            title: '01. 환대의 원',
+            enTitle: 'Circle of Hospitality',
+            desc: '아이보리 바탕 위 머스터드 골드와 딥 그린으로 고대 그리스 신전과 열주, 메안데르 원형 프레임을 절제되게 담아 고전 건축의 단단함과 따스한 온기를 전합니다. 수많은 기둥이 나란히 지붕을 떠받치듯, 독립된 개인이 각자의 자리를 지키면서도 곁을 내어주는 ‘느슨한 연대’의 미학을 직물 위에 기록했습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '02',
+            season: '2027 S/S',
+            title: '02. 헤스티아의 불꽃',
+            enTitle: 'Embers Of Hestia',
+            desc: '낯선 땅으로 떠날 때 본국의 헤스티아 화로에서 불씨를 채화해 옮겨 심으며 하나의 공동체로 이어져 있음을 확인하던 고대 그리스의 풍습을 담았습니다. 각자의 공간으로 옮겨져 타오르는 화로의 불꽃과 고전적 문양을 리피트 패턴으로 풀어내어, 흩어진 현대인들이 ‘나누어 건넨 온기’를 매개로 다시금 느슨하게 연결되는 연대의 순간을 직물 위에 기록했습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '03',
+            season: '2027 S/S',
+            title: '03. 폴리스의 연대',
+            enTitle: 'Solidarity of the Polis',
+            desc: '저마다의 독립된 경계와 고유한 문화를 지녔지만, 공통의 언어와 제전, 신전을 매개로 하나의 커다란 연대를 이루며 공존했던 고대 그리스 폴리스들의 조화를 담았습니다. 독립된 단위들이 모여 질서를 완성하는 고전 기하학 및 건축 모티브를 리피트 패턴으로 풀어내어, 각자의 경계 속 현대의 개인들이 고유한 모습을 잃지 않으면서도 서로의 곁을 지키는 건강한 연대의 풍경을 직물 위에 기록했습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '04',
+            season: '2027 S/S',
+            title: '04. 대장간의 연대',
+            enTitle: 'Solidarity of the Forge',
+            desc: '각자의 대장간에서 홀로 불꽃을 다루는 고독한 장인이었지만, 금속 공예의 기술과 도구를 나누고 수호신 헤파이스토스의 제전을 함께 기리며 하나의 단단한 길드와 연대를 이루었던 고대 그리스 대장장이들의 이야기를 담았습니다. 불길 속에서 연대를 이루던 그들의 모습을 패턴으로 풀어내어, 각자의 작업실과 일상 속에서 묵묵히 자신의 세계를 다듬어가는 현대의 개인들이 공통의 열정과 온기를 매개로 단단하게 맞물리는 연대의 힘을 직물 위에 기록했습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          },
+          {
+            code: '05',
+            season: '2027 S/S',
+            title: '05. 크세니온',
+            enTitle: 'Xenion',
+            desc: '낯선 이방인을 대접한 뒤 각자의 여정으로 떠나는 순간, 우정과 신의를 기억하기 위해 건네던 환대의 증표 ‘크세니온’의 의미를 담았습니다. 물리적 거리를 넘어 후손들에게까지 이어지던 약속의 문양과 물건들을 풀어내어, 각자의 일상으로 흩어지는 현대의 개인들이 서로에게 건넨 다정한 온기를 직물 위에 기록했습니다.',
+            repeat: 'Repeat 7x8 (In)',
+            type: 'Straight'
+          }
+        ],
+        interiorBadge: 'CLASSIC INTERIOR',
+        interiorTitle: 'Room 03 CLASSIC INTERIOR : ONCE UPON A PLAYFUL MYTH',
+        interiorParagraphs: [
+          '전 세계적으로 한국 문화에 대한 시선이 깊어지면서 고유의 미감을 품은 전통문양 역시 새로운 동시대적 가치로 조명받고 있습니다. 한국의 전통문양은 단순한 표면의 장식을 넘어 자연과의 조화 그리고 평안과 길상을 염원하던 선조들의 철학과 생활사가 응축된 소중한 문화유산입니다.',
+          '본 컬렉션은 한국 고유의 정교하고 화려한 채색 예술인 단청과 활기찬 에너지가 깃든 전통놀이에서 디자인의 영감을 얻었습니다. 특히 무겁고 엄숙하게 여겨지던 전설 속 사방신인 청룡, 백호, 주작, 현무를 친근하고 아기자기한 캐릭터로 재해석하여 전통이 지닌 깊이는 온전히 지키면서도 세대를 넘어 누구나 일상 속에서 가볍고 다정하게 향유할 수 있는 텍스타일을 제안합니다.'
+        ],
+        interior: [
+          {
+            code: 'in01',
+            season: '2027 F/W',
+            title: '01. 단청 속에 숨어 지키다',
+            enTitle: 'Hidden Guardians of Dancheong',
+            desc: '기와의 층위와 수막새의 원형 구도, 화려한 단청 문양을 조화롭게 엮어낸 인테리어 텍스타일 패턴입니다. 전통 오방색의 깊이를 품은 청색과 흙빛 테라코타, 따뜻한 미색을 현대적으로 배색하고 둥근 와당 속에 아기자기한 사방신을 담아, 옛 궁궐을 지키던 수호신처럼 오늘날의 일상과 주거 공간 곁에 다정한 평안을 건넵니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          },
+          {
+            code: 'in02',
+            season: '2027 F/W',
+            title: '02. 말판 위에서 함께 놀다',
+            enTitle: 'Four Guardians on the Yut Board',
+            desc: '천원지방의 우주관과 사계절의 순환을 담은 윷놀이판의 기하학적 질서를 바탕으로, 네 방위를 수호하던 사방신이 말판 위에서 윷놀이를 즐기는 장면을 유쾌하게 풀어낸 인테리어 텍스타일 패턴입니다. 엄숙한 신화 속 수호신들을 아기자기한 캐릭터로 재해석해, 선조들의 천문 철학과 신명 나는 놀이 문화의 에너지를 오늘날의 일상 속에 다정하게 담아냈습니다.',
+            repeat: 'Repeat 21.5x24 (In)',
+            type: 'Straight'
+          }
+        ]
+      },
+      {
+        id: 'room04',
+        eyebrow: 'Room 04 - DIGITAL ART ARCHIVE',
+        title: 'Room 04 - DIGITAL ART ARCHIVE',
+        ambientColor: '#2e2b29',
+        bg: './assets/room04/bg.png',
+        isGridOnly: true,
+        isSinglePageBooklet: true,
+        paragraphs: [
+          '앞선 전시관들이 정교한 리피트와 규칙을 통해 직물 위에서 살아 숨 쉬는 세계를 보여주었다면, 이번 마지막 공간에서는 패턴의 경계를 넘어 각기 다른 주제와 장르를 탐구한 디지털 일러스트레이션 작품들을 선보입니다.',
+          '일러스트레이터의 정밀한 벡터 조형 언어를 바탕으로 구축된 이 작품들은, 저마다 독립된 서사와 감각적인 색채를 품고 한자리에 모였습니다. 주제와 표현 방식은 서로 다르지만 화면 가득 응축된 생동감이라는 하나의 결 아래 놓인 디지털 아트 컬렉션을 통해, 시각적 조형 실험이 확장되는 또 다른 순간을 마주해 보시기 바랍니다.'
+        ],
+        gridWorks: [
+          { code: '01', title: 'Digital Art 01', enTitle: 'Archive 01', desc: '', season: '', repeat: '', type: '' },
+          { code: '02', title: 'Digital Art 02', enTitle: 'Archive 02', desc: '', season: '', repeat: '', type: '' },
+          { code: '03', title: 'Digital Art 03', enTitle: 'Archive 03', desc: '', season: '', repeat: '', type: '' },
+          { code: '04', title: 'Digital Art 04', enTitle: 'Archive 04', desc: '', season: '', repeat: '', type: '' }
+        ]
+      }
+    ];
+
+    /* Booklet DOM references & state */
+    const bookletModal = document.getElementById('booklet-modal');
+    const bookletStage = document.getElementById('booklet-stage');
+    const bookletPageBase = document.getElementById('booklet-page-base');
+    const bookletBaseImg = document.getElementById('booklet-base-img');
+    const bookletLoadingOverlay = document.getElementById('booklet-loading-overlay');
+    const bookletLoadingSide = document.getElementById('booklet-loading-side');
+    const bookletProgressBar = document.getElementById('booklet-progress-bar');
+    const bookletLoadingLabel = document.getElementById('booklet-loading-label');
+    const bookletLoadingEta = document.getElementById('booklet-loading-eta');
+    const bookletTurningLeaf = document.getElementById('booklet-turning-leaf');
+    const bookletTurningImg = document.getElementById('booklet-turning-img');
+    const bookletMetaRoom = document.getElementById('booklet-meta-room');
+    const bookletMetaTitle = document.getElementById('booklet-meta-title');
+    const bookletPrevBtn = document.getElementById('booklet-prev-btn');
+    const bookletNextBtn = document.getElementById('booklet-next-btn');
+    const bookletTab1 = document.getElementById('booklet-tab-1');
+    const bookletTab2 = document.getElementById('booklet-tab-2');
+
+    let bookletState = { isOpen: false, room: null, work: null, currentPage: 1, maxPage: 2, isAnimating: false };
+    const preloadedSpreadCache = new Map();
+    const resolvedSpreadUrlCache = new Map();
+    let loadingEtaTimer = null;
+    let estimatedLoadMs = 1400;
+
+    function resolveSpreadSource(room, work, pageNum) {
+      const primary = `./assets/${room.id}/works/${work.code}-${pageNum}.png`;
+      const fallback = `./assets/${room.id}/works/${work.code}.png`;
+      return { primary, fallback };
+    }
+
+    function setBookletLoading(isLoading, labelText = '다음 페이지 준비 중') {
+      if (bookletLoadingOverlay) bookletLoadingOverlay.classList.toggle('is-visible', isLoading);
+      if (bookletPageBase) bookletPageBase.classList.toggle('is-loading', isLoading);
+      if (bookletLoadingSide) bookletLoadingSide.classList.toggle('is-visible', isLoading);
+      if (bookletLoadingLabel) bookletLoadingLabel.textContent = labelText;
+
+      if (loadingEtaTimer) {
+        clearInterval(loadingEtaTimer);
+        loadingEtaTimer = null;
+      }
+
+      if (isLoading) {
+        const startedAt = Date.now();
+        loadingEtaTimer = setInterval(() => {
+          const elapsed = Date.now() - startedAt;
+          const remaining = Math.max(0, estimatedLoadMs - elapsed);
+          const pct = Math.min(92, Math.round((elapsed / Math.max(estimatedLoadMs, 500)) * 100));
+          if (bookletProgressBar) bookletProgressBar.style.width = `${Math.max(12, pct)}%`;
+          if (bookletLoadingEta) {
+            bookletLoadingEta.textContent = remaining > 300
+              ? `약 ${Math.ceil(remaining / 1000)}초 남음`
+              : '거의 완료되었어요';
+          }
+        }, 120);
+      } else if (bookletProgressBar) {
+        bookletProgressBar.style.width = '100%';
+      }
+    }
+
+    function preloadSpread(srcObj) {
+      if (preloadedSpreadCache.has(srcObj.primary)) return preloadedSpreadCache.get(srcObj.primary);
+      const startedAt = Date.now();
+      const promise = new Promise((resolve) => {
+        let settled = false;
+        const finish = (url, shouldCache = true) => {
+          if (settled) return;
+          settled = true;
+          if (shouldCache) {
+            resolvedSpreadUrlCache.set(srcObj.primary, url);
+          }
+          resolve(url);
+        };
+
+        const loader = new Image();
+        loader.onload = () => {
+          const dur = Date.now() - startedAt;
+          if (dur > 100 && dur < 15000) estimatedLoadMs = Math.round(estimatedLoadMs * 0.6 + dur * 0.4);
+          if (loader.decode) {
+            const decodeTimeout = setTimeout(() => finish(srcObj.primary, true), 1500);
+            loader.decode()
+              .then(() => { clearTimeout(decodeTimeout); finish(srcObj.primary, true); })
+              .catch(() => { clearTimeout(decodeTimeout); finish(srcObj.primary, true); });
+          } else {
+            finish(srcObj.primary, true);
+          }
+        };
+        loader.onerror = () => {
+          // Only fall back on an actual load error, and remove from promise cache so retry is possible
+          preloadedSpreadCache.delete(srcObj.primary);
+          finish(srcObj.fallback || srcObj.primary, false);
+        };
+        loader.src = srcObj.primary;
+      });
+      preloadedSpreadCache.set(srcObj.primary, promise);
+      return promise;
+    }
+
+    function renderParagraphStackHTML(paragraphs) {
+      return (paragraphs || []).map((p) => `<p>${p}</p>`).join('');
+    }
+
+    function createArtworkCardHTML(room, work, isInterior = false) {
+      const thumbPrimary = `./assets/${room.id}/works/${work.code}.png`;
+      const thumbJpg = `./assets/${room.id}/works/${work.code}.jpg`;
+      const thumbSpreadFallback = `./assets/${room.id}/works/${work.code}-1.png`;
+      const expandLabel = room.isSinglePageBooklet ? '↗ 확대' : '↗ 확대 · 도록';
+      const showHoverCaption = !room.isSinglePageBooklet;
+
+      return `
+        <article
+          class="artwork-card ${isInterior ? 'is-interior' : ''}"
+          data-open-booklet="true"
+          data-room-id="${room.id}"
+          data-work-code="${work.code}"
+          tabindex="0"
+          role="button"
+          aria-label="${work.title} 확대 보기"
+        >
+          <button
+            type="button"
+            class="card-expand-btn"
+            data-open-booklet="true"
+            data-room-id="${room.id}"
+            data-work-code="${work.code}"
+          >
+            ${expandLabel}
+          </button>
+          <img
+            src="${thumbPrimary}"
+            alt="${work.title}"
+            loading="lazy"
+            onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg='1'; this.src='${thumbJpg}'; } else if (!this.dataset.triedSpread) { this.dataset.triedSpread='1'; this.src='${thumbSpreadFallback}'; }"
+          />
+          ${showHoverCaption ? `
+            <div class="card-hover-caption">
+              <div class="text-[10px] tracking-[0.18em] text-crimson font-semibold uppercase mb-1">${work.season || ''}</div>
+              <div class="font-serifKr text-sm sm:text-base text-cream font-medium leading-snug">${work.title}</div>
+              <div class="text-[11px] text-cream/65 italic mb-2">${work.enTitle || ''}</div>
+              <p class="text-[11px] text-cream/85 leading-relaxed break-keep mb-2">${work.desc || ''}</p>
+              <div class="flex items-center gap-2 text-[10px] text-cream/60">
+                <span>${work.repeat || ''}</span>
+                ${work.type ? `<span>·</span><span>${work.type}</span>` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderExhibitionSections() {
+      const root = document.getElementById('exhibition-rooms-root');
+      if (!root) return;
+
+      root.innerHTML = EXHIBITION_ROOMS.map((room) => {
+        if (room.isGridOnly) {
+          return `
+            <section id="${room.id}" class="room-section-shell" data-room-section="${room.id}">
+              <div class="room-backdrop-frame" data-backdrop-frame="${room.id}">
+                <div class="room-ambient-color" style="background-color: ${room.ambientColor};"></div>
+                <div class="room-ambient-photo-wrap">
+                  <img class="room-ambient-photo" src="${room.bg}" alt="" data-room-bg="${room.id}" onerror="this.style.display='none';" />
+                </div>
+              </div>
+              <div class="room-content-panel">
+                <header class="room-header">
+                  <div class="text-[11px] tracking-[0.26em] text-crimson uppercase font-semibold mb-2">${room.eyebrow}</div>
+                  <h2 class="font-serifDisplay text-3xl sm:text-4xl text-cream font-medium">${room.title}</h2>
+                  <div class="room-desc">${renderParagraphStackHTML(room.paragraphs)}</div>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  ${room.gridWorks.map((w) => createArtworkCardHTML(room, w, false)).join('')}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        return `
+          <section id="${room.id}" class="room-section-shell" data-room-section="${room.id}">
+            <div class="room-backdrop-frame" data-backdrop-frame="${room.id}">
+              <div class="room-ambient-color" style="background-color: ${room.ambientColor};"></div>
+              <div class="room-ambient-photo-wrap">
+                <img class="room-ambient-photo" src="${room.bg}" alt="" data-room-bg="${room.id}" onerror="this.style.display='none';" />
+              </div>
+            </div>
+            <div class="room-content-panel">
+              <header class="room-header">
+                <div class="text-[11px] tracking-[0.26em] text-crimson uppercase font-semibold mb-2">${room.eyebrow}</div>
+                <h2 class="font-serifDisplay text-3xl sm:text-4xl text-cream font-medium">${room.apparelTitle}</h2>
+                <div class="room-desc">${renderParagraphStackHTML(room.apparelParagraphs)}</div>
+              </header>
+
+              <div class="carousel-edge-wrap">
+                <button type="button" class="carousel-side-btn" data-carousel-prev="${room.id}-apparel" aria-label="이전 패턴">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <div class="carousel-track" data-carousel-track="${room.id}-apparel">
+                  ${room.apparel.map((w) => `<div class="carousel-card-slot">${createArtworkCardHTML(room, w, false)}</div>`).join('')}
+                </div>
+                <button type="button" class="carousel-side-btn" data-carousel-next="${room.id}-apparel" aria-label="다음 패턴">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+
+              <div class="my-12 border-t border-white/10"></div>
+
+              <div class="sub-section-header">
+                <span class="inline-block px-3.5 py-1 rounded-full text-[11px] tracking-[0.2em] font-semibold bg-crimson/20 text-cream border border-crimson/40 mb-3">${room.interiorBadge}</span>
+                <h3 class="font-serifDisplay text-2xl sm:text-3xl text-cream font-medium">${room.interiorTitle}</h3>
+                <div class="sub-desc">${renderParagraphStackHTML(room.interiorParagraphs)}</div>
+              </div>
+
+              <div class="grid grid-cols-1 ${room.interior.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4">
+                ${room.interior.map((w) => createArtworkCardHTML(room, w, true)).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function syncRoomBackdropHeight(img) {
+      const roomId = img.dataset.roomBg;
+      const frame = document.querySelector(`[data-backdrop-frame="${roomId}"]`);
+      const section = document.getElementById(roomId);
+      if (!frame || !section) return;
+      const extra = roomId === 'room04' ? 320 : 200;
+      const panel = section.querySelector('.room-content-panel');
+      const targetHeight = Math.max(760, (panel ? panel.offsetHeight : section.offsetHeight) + extra);
+      frame.style.height = `${targetHeight}px`;
+    }
+
+    function initBackdropSync() {
+      document.querySelectorAll('img[data-room-bg]').forEach((img) => {
+        if (img.complete && img.naturalWidth > 0) syncRoomBackdropHeight(img);
+        img.addEventListener('load', () => syncRoomBackdropHeight(img));
+      });
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver((entries) => {
+          entries.forEach((entry) => {
+            const img = entry.target.querySelector('img[data-room-bg]');
+            if (img) syncRoomBackdropHeight(img);
+          });
+        });
+        document.querySelectorAll('.room-section-shell').forEach((sec) => ro.observe(sec));
+      }
+    }
+
+    function initDragCarousels() {
+      document.querySelectorAll('[data-carousel-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const track = document.querySelector(`[data-carousel-track="${btn.dataset.carouselPrev}"]`);
+          if (track) track.scrollBy({ left: -Math.max(260, track.clientWidth * 0.65), behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('[data-carousel-next]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const track = document.querySelector(`[data-carousel-track="${btn.dataset.carouselNext}"]`);
+          if (track) track.scrollBy({ left: Math.max(260, track.clientWidth * 0.65), behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('.carousel-track').forEach((track) => {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        track.addEventListener('mousedown', (e) => {
+          isDown = true;
+          track.classList.add('is-dragging');
+          startX = e.pageX - track.offsetLeft;
+          scrollLeft = track.scrollLeft;
+        });
+        track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('is-dragging'); });
+        track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('is-dragging'); });
+        track.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - track.offsetLeft;
+          track.scrollLeft = scrollLeft - (x - startX) * 1.4;
+        });
+      });
+    }
+
+    /**
+     * Find a room and work item by their IDs
+     */
+    function findRoomAndWork(roomId, workCode) {
+      const room = EXHIBITION_ROOMS.find((r) => r.id === roomId);
+      if (!room) return null;
+      const pool = room.isGridOnly
+        ? room.gridWorks
+        : [...(room.apparel || []), ...(room.interior || [])];
+      const work = pool.find((w) => w.code === workCode);
+      if (!work) return null;
+      return { room, work };
+    }
+
+    /**
+     * Update booklet modal header, tabs, and arrow states
+     */
+    function updateBookletUI() {
+      const { room, work, currentPage, maxPage } = bookletState;
+      if (!room || !work) return;
+
+      if (bookletMetaRoom) bookletMetaRoom.textContent = room.eyebrow || room.id.toUpperCase();
+      if (bookletMetaTitle) bookletMetaTitle.textContent = work.title || '';
+
+      const isSingle = maxPage <= 1;
+      if (bookletTab1) {
+        bookletTab1.style.display = isSingle ? 'none' : '';
+        bookletTab1.classList.toggle('bg-crimson', currentPage === 1);
+        bookletTab1.classList.toggle('border-crimson', currentPage === 1);
+        bookletTab1.classList.toggle('text-white', currentPage === 1);
+      }
+      if (bookletTab2) {
+        bookletTab2.style.display = isSingle ? 'none' : '';
+        bookletTab2.classList.toggle('bg-crimson', currentPage === 2);
+        bookletTab2.classList.toggle('border-crimson', currentPage === 2);
+        bookletTab2.classList.toggle('text-white', currentPage === 2);
+      }
+      if (bookletPrevBtn) {
+        bookletPrevBtn.style.display = isSingle ? 'none' : 'flex';
+        bookletPrevBtn.disabled = currentPage <= 1;
+      }
+      if (bookletNextBtn) {
+        bookletNextBtn.style.display = isSingle ? 'none' : 'flex';
+        bookletNextBtn.disabled = currentPage >= maxPage;
+      }
+    }
+
+    /**
+     * Preload booklet spreads (1P & 2P) for a single work item in the background
+     */
+    function preloadWorkBooklet(room, work) {
+      if (!room || !work) return;
+      const spread1 = resolveSpreadSource(room, work, 1);
+      if (room.isSinglePageBooklet) {
+        spread1.fallback = `./assets/${room.id}/works/${work.code}.png`;
+      }
+      preloadSpread(spread1);
+      if (!room.isSinglePageBooklet) {
+        const spread2 = resolveSpreadSource(room, work, 2);
+        preloadSpread(spread2);
+      }
+    }
+
+    /**
+     * Preload all booklet spreads for a given room
+     */
+    function preloadRoomBooklets(room) {
+      if (!room) return;
+      const works = room.isGridOnly
+        ? room.gridWorks
+        : [...(room.apparel || []), ...(room.interior || [])];
+      works.forEach((w) => preloadWorkBooklet(room, w));
+    }
+
+    /**
+     * Observe exhibition rooms and prioritize preloading their booklets on entry
+     */
+    function initRoomPreloadObserver() {
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const roomId = entry.target.dataset.roomSection;
+            const room = EXHIBITION_ROOMS.find((r) => r.id === roomId);
+            if (room) {
+              preloadRoomBooklets(room);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '250px 0px' }
+      );
+      document.querySelectorAll('[data-room-section]').forEach((el) => observer.observe(el));
+    }
+
+    /**
+     * Quietly preload remaining booklet images when the browser is idle
+     */
+    function startBackgroundBookletPreload() {
+      const queue = [];
+      EXHIBITION_ROOMS.forEach((room) => {
+        const works = room.isGridOnly
+          ? room.gridWorks
+          : [...(room.apparel || []), ...(room.interior || [])];
+        works.forEach((work) => queue.push({ room, work }));
+      });
+
+      const step = () => {
+        if (queue.length === 0) return;
+        const next = queue.shift();
+        preloadWorkBooklet(next.room, next.work);
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(step, { timeout: 2000 });
+        } else {
+          setTimeout(step, 350);
+        }
+      };
+
+      setTimeout(step, 1200);
+    }
+
+    /**
+     * Open the booklet modal for a specific room and work item
+     */
+    function openPatternBooklet(roomId, workCode) {
+      const found = findRoomAndWork(roomId, workCode);
+      if (!found) return;
+      const { room, work } = found;
+      const maxPage = room.isSinglePageBooklet ? 1 : 2;
+
+      bookletState = {
+        isOpen: true,
+        room,
+        work,
+        currentPage: 1,
+        maxPage,
+        isAnimating: false
+      };
+
+      const spread1 = resolveSpreadSource(room, work, 1);
+      if (room.isSinglePageBooklet) {
+        spread1.fallback = `./assets/${room.id}/works/${work.code}.png`;
+      }
+
+      setBookletLoading(true, '1페이지 불러오는 중');
+      bookletBaseImg.src = '';
+      updateBookletUI();
+      document.body.classList.add('booklet-open');
+      bookletModal.classList.add('is-open');
+
+      preloadSpread(spread1).then((resolvedUrl) => {
+        if (!bookletState.isOpen || bookletState.work !== work || bookletState.currentPage !== 1) return;
+        bookletBaseImg.src = resolvedUrl;
+        setBookletLoading(false);
+      });
+
+      if (maxPage > 1) {
+        const spread2 = resolveSpreadSource(room, work, 2);
+        preloadSpread(spread2);
+      }
+    }
+
+    function closePatternBooklet() {
+      bookletState.isOpen = false;
+      setBookletLoading(false);
+      bookletModal.classList.remove('is-open');
+      document.body.classList.remove('booklet-open');
+    }
+
+    function turnBookletPage(targetPage) {
+      if (!bookletState.isOpen || bookletState.isAnimating || targetPage === bookletState.currentPage) return;
+      if (bookletState.maxPage <= 1 || targetPage < 1 || targetPage > bookletState.maxPage) return;
+
+      const { room, work, currentPage } = bookletState;
+      const prevSrcObj = resolveSpreadSource(room, work, currentPage);
+      const nextSrcObj = resolveSpreadSource(room, work, targetPage);
+
+      bookletState.isAnimating = true;
+      const isNextReady = resolvedSpreadUrlCache.has(nextSrcObj.primary);
+      if (!isNextReady) {
+        setBookletLoading(true, `${targetPage}페이지 불러오는 중`);
+      }
+      Promise.all([preloadSpread(nextSrcObj), preloadSpread(prevSrcObj)])
+        .then(([nextUrl, prevUrl]) => {
+          if (!bookletState.isOpen || bookletState.work !== work) return;
+
+          bookletTurningImg.src = prevUrl;
+          bookletBaseImg.src = nextUrl;
+
+          bookletTurningLeaf.classList.remove('is-flipping-forward', 'is-flipping-backward');
+          bookletTurningLeaf.style.display = 'block';
+          void bookletTurningLeaf.offsetWidth;
+          bookletTurningLeaf.classList.add(targetPage > currentPage ? 'is-flipping-forward' : 'is-flipping-backward');
+
+          bookletState.currentPage = targetPage;
+          updateBookletUI();
+
+          setTimeout(() => {
+            bookletTurningLeaf.classList.remove('is-flipping-forward', 'is-flipping-backward');
+            bookletTurningLeaf.style.display = 'none';
+            bookletState.isAnimating = false;
+          }, 660);
+        })
+        .catch(() => {
+          bookletState.isAnimating = false;
+        })
+        .finally(() => {
+          setBookletLoading(false);
+        });
+    }
+
+    function initBookletControls() {
+      const roomsRoot = document.getElementById('exhibition-rooms-root');
+      roomsRoot.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-booklet="true"]');
+        if (!trigger) return;
+        e.preventDefault();
+        openPatternBooklet(trigger.dataset.roomId, trigger.dataset.workCode);
+      });
+
+      // Preload immediately when hovering or focusing a card
+      const handlePreloadIntent = (e) => {
+        const trigger = e.target.closest('[data-open-booklet="true"]');
+        if (!trigger) return;
+        const found = findRoomAndWork(trigger.dataset.roomId, trigger.dataset.workCode);
+        if (found) preloadWorkBooklet(found.room, found.work);
+      };
+      roomsRoot.addEventListener('pointerenter', handlePreloadIntent, true);
+      roomsRoot.addEventListener('focusin', handlePreloadIntent, true);
+
+      document.getElementById('booklet-close-btn').addEventListener('click', closePatternBooklet);
+      bookletModal.addEventListener('click', (e) => {
+        if (e.target === bookletModal) closePatternBooklet();
+      });
+
+      bookletPrevBtn.addEventListener('click', () => turnBookletPage(1));
+      bookletNextBtn.addEventListener('click', () => turnBookletPage(2));
+      bookletTab1.addEventListener('click', () => turnBookletPage(1));
+      bookletTab2.addEventListener('click', () => turnBookletPage(2));
+
+      window.addEventListener('keydown', (e) => {
+        if (!bookletState.isOpen) return;
+        if (e.key === 'Escape') closePatternBooklet();
+        if (e.key === 'ArrowRight') turnBookletPage(2);
+        if (e.key === 'ArrowLeft') turnBookletPage(1);
+      });
+
+      let touchStartX = 0;
+      bookletStage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      bookletStage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (diff < -45) turnBookletPage(2);
+        if (diff > 45) turnBookletPage(1);
+      }, { passive: true });
+    }
+
+    /* ----------------------------------------------------------------
+       INTRO SEQUENCE & TICKET PARTICLES
+       ---------------------------------------------------------------- */
+    const particleCanvas = document.getElementById('intro-particles');
+    const pCtx = particleCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeParticleCanvas() {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+
+    function spawnTicketParticles(cx, cy) {
+      particles = [];
+      for (let i = 0; i < 42; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 20,
+          y: cy + (Math.random() - 0.5) * 90,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 2 + Math.random() * 4,
+          life: 1,
+          color: i % 3 === 0 ? '#D4403A' : '#ecdcd1'
+        });
+      }
+      function tick() {
+        pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.life -= 0.022;
+          if (p.life > 0) {
+            pCtx.globalAlpha = p.life;
+            pCtx.fillStyle = p.color;
+            pCtx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        particles = particles.filter((p) => p.life > 0);
+        if (particles.length > 0) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const introOverlay = document.getElementById('intro-overlay');
+    const introLogoWrap = document.getElementById('intro-logo-wrap');
+    const ticketStage = document.getElementById('ticket-stage');
+    const ticketBtn = document.getElementById('ticket-btn');
+
+    function finishIntro() {
+      introOverlay.classList.add('is-opening');
+      setTimeout(() => {
+        introOverlay.classList.add('is-finished');
+        document.body.classList.remove('intro-locked');
+      }, 1550);
+    }
+
+    function runIntroSequence() {
+      introOverlay.classList.remove('is-opening', 'is-finished');
+      introLogoWrap.classList.remove('is-blurred');
+      ticketStage.classList.remove('is-visible');
+      ticketBtn.classList.remove('is-torn');
+      document.body.classList.add('intro-locked');
+
+      setTimeout(() => {
+        introLogoWrap.classList.add('is-blurred');
+        ticketStage.classList.add('is-visible');
+      }, 900);
+    }
+
+    ticketBtn.addEventListener('click', () => {
+      if (ticketBtn.classList.contains('is-torn')) return;
+      const rect = ticketBtn.getBoundingClientRect();
+      spawnTicketParticles(rect.left + rect.width * 0.59, rect.top + rect.height * 0.5);
+      ticketBtn.classList.add('is-torn');
+      setTimeout(finishIntro, 420);
+    });
+
+    document.getElementById('skip-intro-btn').addEventListener('click', finishIntro);
+    document.getElementById('replay-intro-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      runIntroSequence();
+    });
+
+    /* ----------------------------------------------------------------
+       SCROLL SPY & RESUME REVEAL (THROTTLED WITH requestAnimationFrame)
+       ---------------------------------------------------------------- */
+    let scrollTicking = false;
+    function requestScrollUpdate() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        onScrollUpdate();
+        scrollTicking = false;
+      });
+    }
+
+    function onScrollUpdate() {
+      const scrollY = window.scrollY + window.innerHeight * 0.32;
+      const sectionIds = ['overview', 'exhibition-intro', 'room01', 'room02', 'room03', 'room04', 'visual-resume'];
+      let activeId = 'overview';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) {
+          activeId = id;
+        }
+      }
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.classList.toggle('nav-pill-active', link.dataset.nav === activeId);
+      });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const isInViewport = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
+        el.classList.toggle('is-revealed', isInViewport);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeParticleCanvas();
+      renderExhibitionSections();
+      initBackdropSync();
+      initDragCarousels();
+      initBookletControls();
+      initRoomPreloadObserver();
+      startBackgroundBookletPreload();
+
+      window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+      window.addEventListener('resize', () => {
+        resizeParticleCanvas();
+        document.querySelectorAll('img[data-room-bg]').forEach((img) => {
+          if (img.style.display !== 'none' && img.naturalWidth > 0) {
+            syncRoomBackdropHeight(img);
+          }
+        });
+        requestScrollUpdate();
+      });
+
+      runIntroSequence();
+      onScrollUpdate();
+    });
+  </script>
+</body>
+</html>
