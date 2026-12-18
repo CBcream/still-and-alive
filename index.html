@@ -534,7 +534,6 @@
       position: absolute;
       width: min(300px, 68vw);
       height: 380px;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
       will-change: transform, opacity;
       border-radius: 12px;
     }
@@ -1809,56 +1808,139 @@
         const total = items.length;
         if (total === 0) return;
 
-        let activeIndex = 0;
+        // Continuous floating-point index for silky drag & momentum scrolling
+        let currentPos = 0;
+        let targetPos = 0;
+        let velocity = 0;
         let isDragging = false;
-        let startX = 0;
-        let deltaX = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let dragDistance = 0;
         let didDrag = false;
+        let rafId = null;
 
-        const updatePositions = () => {
+        const mod = (n, m) => ((n % m) + m) % m;
+
+        const renderPositions = () => {
+          const isMobile = window.innerWidth <= 640;
+          const baseSpacing = isMobile ? 44 : 56; // percentage of card width
+
           items.forEach((item, idx) => {
-            item.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
-            // Shortest circular distance
-            let diff = idx - activeIndex;
-            if (diff > total / 2) diff -= total;
-            if (diff < -total / 2) diff += total;
+            // Shortest signed circular distance from currentPos
+            let diff = mod(idx - currentPos + total / 2, total) - total / 2;
+            const absDiff = Math.abs(diff);
 
-            if (diff === 0) item.classList.add('is-center');
-            else if (diff === -1) item.classList.add('is-left-1');
-            else if (diff === 1) item.classList.add('is-right-1');
-            else if (diff === -2) item.classList.add('is-left-2');
-            else if (diff === 2) item.classList.add('is-right-2');
-            else item.classList.add('is-hidden');
+            if (absDiff > 2.6) {
+              item.style.opacity = '0';
+              item.style.pointerEvents = 'none';
+              item.style.zIndex = '1';
+              item.classList.add('is-hidden');
+              return;
+            }
+
+            item.classList.remove('is-hidden');
+            item.style.pointerEvents = 'auto';
+
+            // Smooth interpolation for translateX, scale, opacity, brightness, z-index
+            const translateX = diff * baseSpacing;
+            const scale = Math.max(0.68, 1 - absDiff * 0.14);
+            const opacity = Math.max(0, 1 - absDiff * 0.28);
+            const brightness = Math.max(0.5, 1 - absDiff * 0.24);
+            const zIndex = Math.round(40 - absDiff * 12);
+
+            item.style.transform = `translateX(${translateX}%) scale(${scale})`;
+            item.style.opacity = opacity.toFixed(3);
+            item.style.filter = absDiff < 0.05 ? 'none' : `brightness(${brightness.toFixed(2)})`;
+            item.style.zIndex = String(zIndex);
           });
         };
 
+        const animate = () => {
+          if (isDragging) {
+            // Follow pointer tightly while dragging
+            currentPos += (targetPos - currentPos) * 0.35;
+            renderPositions();
+            rafId = requestAnimationFrame(animate);
+            return;
+          }
+
+          if (Math.abs(velocity) > 0.004) {
+            // Apply smoother, longer inertia glide with gradual deceleration
+            currentPos += velocity;
+            velocity *= 0.955;
+            targetPos = Math.round(currentPos);
+            renderPositions();
+            rafId = requestAnimationFrame(animate);
+          } else {
+            // Gently settle onto the nearest center card
+            const diff = targetPos - currentPos;
+            if (Math.abs(diff) > 0.001) {
+              currentPos += diff * 0.1;
+              renderPositions();
+              rafId = requestAnimationFrame(animate);
+            } else {
+              currentPos = targetPos;
+              renderPositions();
+              rafId = null;
+            }
+          }
+        };
+
+        const startAnim = () => {
+          if (!rafId) rafId = requestAnimationFrame(animate);
+        };
+
         const goTo = (nextIdx) => {
-          activeIndex = (nextIdx + total) % total;
-          updatePositions();
+          velocity = 0;
+          let diff = mod(nextIdx - currentPos + total / 2, total) - total / 2;
+          targetPos = Math.round(currentPos + diff);
+          startAnim();
         };
 
         const onPointerDown = (e) => {
           if (e.type === 'mousedown' && e.button !== 0) return;
           isDragging = true;
           didDrag = false;
-          startX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
-          deltaX = 0;
+          dragDistance = 0;
+          velocity = 0;
+          lastX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+          lastTime = performance.now();
+          targetPos = currentPos;
           stage.classList.add('is-dragging');
+          startAnim();
         };
 
         const onPointerMove = (e) => {
           if (!isDragging) return;
           const x = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
-          deltaX = x - startX;
-          if (Math.abs(deltaX) > 10) didDrag = true;
+          const now = performance.now();
+          const dx = x - lastX;
+          const dt = Math.max(8, now - lastTime);
+
+          dragDistance += Math.abs(dx);
+          if (dragDistance > 10) didDrag = true;
+
+          // Sensitivity: dragging ~190px moves 1 card index
+          const deltaIndex = -dx / 190;
+          targetPos += deltaIndex;
+          velocity = (deltaIndex / dt) * 16; // normalize to ~60fps frame step
+
+          lastX = x;
+          lastTime = now;
         };
 
         const onPointerUp = () => {
           if (!isDragging) return;
           isDragging = false;
           stage.classList.remove('is-dragging');
-          if (deltaX < -35) goTo(activeIndex + 1);
-          else if (deltaX > 35) goTo(activeIndex - 1);
+
+          // Boost flick velocity slightly so fast swipes cascade smoothly with inertia
+          velocity = Math.max(-0.65, Math.min(0.65, velocity * 1.45));
+          if (Math.abs(velocity) < 0.018) {
+            velocity = 0;
+            targetPos = Math.round(currentPos);
+          }
+          startAnim();
         };
 
         stage.addEventListener('dragstart', (e) => e.preventDefault());
@@ -1870,7 +1952,7 @@
         stage.addEventListener('touchmove', onPointerMove, { passive: true });
         stage.addEventListener('touchend', onPointerUp, { passive: true });
 
-        // Clicking a side card brings it to center; clicking the center card opens the booklet
+        // Clicking a side card glides it to center; clicking the center card opens the booklet
         stage.addEventListener('click', (e) => {
           if (didDrag) {
             e.preventDefault();
@@ -1880,14 +1962,15 @@
           const cardWrap = e.target.closest('[data-coverflow-item]');
           if (!cardWrap) return;
           const idx = Number(cardWrap.dataset.index);
-          if (idx !== activeIndex) {
+          const activeIdx = mod(Math.round(currentPos), total);
+          if (idx !== activeIdx) {
             e.preventDefault();
             e.stopPropagation();
             goTo(idx);
           }
         }, true);
 
-        updatePositions();
+        renderPositions();
       });
     }
 
